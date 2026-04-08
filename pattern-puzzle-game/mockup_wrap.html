@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Wrap Mockup</title>
+  <style>
+    body { font-family: 'Comic Sans MS', sans-serif; background: #f0f8ff; padding: 20px; text-align: center; }
+    .mockup-section { background: white; border-radius: 20px; padding: 30px; margin-bottom: 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); display: inline-block; position: relative;}
+    h2 { color: #4ecdc4; margin-top: 0; }
+    p { color: #666; font-size: 0.9em; margin-bottom: 40px; max-width: 350px;}
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(5, 50px);
+      gap: 20px 15px; /* 20px row gap, 15px col gap */
+      position: relative;
+      margin: 0 auto;
+      width: 310px; /* 5 * 50 + 4 * 15 */
+    }
+
+    .item {
+      width: 50px;
+      height: 50px;
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+      border: 2px solid #ddd;
+      z-index: 2;
+    }
+
+    .blank {
+      border: 2px dashed #ffb74d;
+      background: #fff9c4;
+      color: #ffb74d;
+    }
+
+    /* SVG Arrow for visual cue */
+    .svg-cue {
+      position: absolute;
+      top: 25px; /* middle of first row */
+      left: 0;
+      width: 310px;
+      height: 70px;
+      z-index: 1;
+      pointer-events: none;
+      overflow: visible;
+    }
+  </style>
+</head>
+<body>
+  <h1>Design Mockup: Row Wrap</h1>
+
+  <div class="mockup-section">
+    <h2>Snake Sequence</h2>
+    <p>Displays up to 5 items per row. If the sequence is longer, a dashed arrow gracefully guides the eye to the next row.</p>
+
+    <div class="grid-container">
+      <!-- Row 1 -->
+      <div class="item">⭐</div>
+      <div class="item">🌙</div>
+      <div class="item">⭐</div>
+      <div class="item">🌙</div>
+      <div class="item">⭐</div>
+
+      <!-- Row 2 -->
+      <div class="item blank">?</div>
+
+      <!--
+        SVG connecting line
+        Row 1 center Y = 0 (relative to svg top)
+        Row 2 center Y = 50 + 20 = 70
+        Halfway Y = 35
+      -->
+      <svg class="svg-cue" viewBox="0 0 310 70">
+        <path d="M 310 0
+                 C 340 0, 340 35, 310 35
+                 L 0 35
+                 C -30 35, -30 70, 0 70
+                 L 10 70"
+              fill="none"
+              stroke="#ffb74d"
+              stroke-width="4"
+              stroke-dasharray="8,6"
+              stroke-linecap="round"/>
+        <polygon points="10,62 22,70 10,78" fill="#ffb74d" />
+      </svg>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -112,22 +112,41 @@ h2 {
 }
 
 .pattern-row {
-  display: flex;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 50px);
+  gap: 20px 15px;
   justify-content: center;
-  align-items: center;
-  gap: 15px;
-  flex-wrap: wrap;
+  margin: 0 auto;
   min-height: 80px;
 }
 
 .pattern-item {
-  font-size: 3rem;
-  width: 60px;
-  height: 60px;
+  font-size: 2.2rem;
+  width: 50px;
+  height: 50px;
   display: flex;
   justify-content: center;
   align-items: center;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+  border: 2px solid #ddd;
+  z-index: 2;
   user-select: none;
+}
+
+/* SVG Arrow for visual cue */
+.svg-cue {
+  position: absolute;
+  top: 25px; /* middle of first row */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 310px;
+  height: 70px;
+  z-index: 1;
+  pointer-events: none;
+  overflow: visible;
 }
 
 .pattern-item.blank {
