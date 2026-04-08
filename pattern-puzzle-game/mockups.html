@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Design Mockups</title>
+  <style>
+    body { font-family: 'Comic Sans MS', sans-serif; background: #f0f8ff; padding: 20px; text-align: center; }
+    .mockup-section { background: white; border-radius: 20px; padding: 20px; margin-bottom: 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    h2 { color: #4ecdc4; }
+    p { color: #666; font-size: 0.9em; margin-bottom: 20px; }
+
+    /* Option 1: Auto-Scaling */
+    .opt1-container { display: flex; justify-content: center; gap: 10px; flex-wrap: nowrap; padding: 10px; width: 100%; max-width: 400px; margin: 0 auto; background: #eee; border-radius: 10px;}
+    .opt1-item { font-size: clamp(1rem, 6vw, 3rem); width: clamp(40px, 12vw, 60px); height: clamp(40px, 12vw, 60px); display: flex; align-items: center; justify-content: center; background: white; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    .opt1-blank { border: 2px dashed #ccc; background: #f9f9f9; color: #999; }
+
+    /* Option 2: Train Track */
+    .opt2-container { position: relative; display: flex; justify-content: space-between; align-items: center; padding: 20px; max-width: 400px; margin: 0 auto; background: #e0f7fa; border-radius: 15px;}
+    .opt2-track { position: absolute; top: 50%; left: 10%; right: 10%; height: 6px; background: #b2ebf2; z-index: 1; transform: translateY(-50%); border-radius: 3px; }
+    .opt2-item { position: relative; z-index: 2; font-size: 2rem; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; background: white; border-radius: 50%; box-shadow: 0 3px 6px rgba(0,0,0,0.15); border: 3px solid #4dd0e1; }
+    .opt2-blank { border: 3px dashed #4dd0e1; background: #fff; color: #ccc; }
+
+    /* Option 3: Conveyor Belt */
+    .opt3-wrapper { display: flex; align-items: center; justify-content: center; max-width: 400px; margin: 0 auto; gap: 10px; }
+    .opt3-container { display: flex; gap: 15px; overflow-x: auto; padding: 10px; background: #fff3e0; border-radius: 15px; border: 2px solid #ffcc80; }
+    .opt3-item { flex: 0 0 auto; font-size: 2.5rem; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; background: white; border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    .opt3-blank { border: 2px dashed #ffb74d; background: #fff9c4; color: #ffb74d; }
+    .arrow { font-size: 1.5rem; color: #ff9800; }
+  </style>
+</head>
+<body>
+  <h1>Design Mockups</h1>
+
+  <div class="mockup-section">
+    <h2>Option 1: Auto-Scaling Single Row</h2>
+    <p>Items shrink slightly to fit perfectly on one line without wrapping.</p>
+    <div class="opt1-container">
+      <div class="opt1-item">🔴</div>
+      <div class="opt1-item">🔵</div>
+      <div class="opt1-item">🔴</div>
+      <div class="opt1-item">🔵</div>
+      <div class="opt1-item opt1-blank">?</div>
+    </div>
+  </div>
+
+  <div class="mockup-section">
+    <h2>Option 2: Train Track (Path)</h2>
+    <p>A visual line connects the items to emphasize a sequence.</p>
+    <div class="opt2-container">
+      <div class="opt2-track"></div>
+      <div class="opt2-item">1</div>
+      <div class="opt2-item">2</div>
+      <div class="opt2-item">1</div>
+      <div class="opt2-item">2</div>
+      <div class="opt2-item opt2-blank">?</div>
+    </div>
+  </div>
+
+  <div class="mockup-section">
+    <h2>Option 3: Horizontal Scroll</h2>
+    <p>Items stay large, user can swipe left/right to see more.</p>
+    <div class="opt3-wrapper">
+      <div class="arrow">◀</div>
+      <div class="opt3-container">
+        <div class="opt3-item">⭐</div>
+        <div class="opt3-item">🌙</div>
+        <div class="opt3-item">⭐</div>
+        <div class="opt3-item">🌙</div>
+        <div class="opt3-item">⭐</div>
+        <div class="opt3-item opt3-blank">?</div>
+      </div>
+      <div class="arrow">▶</div>
+    </div>
+  </div>
+
+</body>
+</html>

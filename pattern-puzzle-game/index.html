@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Pattern Puzzle Game</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Home Screen / Level Selection -->
+  <div id="home-screen" class="screen">
+    <h1>Pattern Puzzle!</h1>
+    <div class="level-container">
+      <button class="level-btn" data-level="1">Level 1: Colors</button>
+      <button class="level-btn locked" data-level="2">Level 2: Numbers</button>
+      <button class="level-btn locked" data-level="3">Level 3: Shapes</button>
+      <button class="level-btn locked" data-level="4">Level 4: Mixed</button>
+      <button class="level-btn locked" data-level="5">Level 5: Animals</button>
+      <button class="level-btn locked" data-level="6">Level 6: Fruits</button>
+      <button class="level-btn locked" data-level="7">Level 7: Math (+1)</button>
+      <button class="level-btn locked" data-level="8">Level 8: Math (+2)</button>
+      <button class="level-btn locked" data-level="9">Level 9: Vehicles</button>
+      <button class="level-btn locked" data-level="10">Level 10: Master</button>
+    </div>
+  </div>
+
+  <!-- Game Screen -->
+  <div id="game-screen" class="screen hidden">
+    <button id="back-btn" class="nav-btn">🔙 Back</button>
+    <h2 id="level-title">Level 1</h2>
+
+    <div class="game-area">
+      <div id="pattern-container" class="pattern-row">
+        <!-- Pattern items will be injected here -->
+      </div>
+
+      <div id="options-container" class="options-row">
+        <!-- Answer options will be injected here -->
+      </div>
+    </div>
+
+    <div id="feedback-message" class="hidden"></div>
+  </div>
+
+  <!-- Level Complete Screen -->
+  <div id="level-complete-screen" class="screen hidden">
+    <h1>🎉 Great Job! 🎉</h1>
+    <p>You completed the level!</p>
+    <button id="next-level-btn" class="action-btn">Next Level ➡️</button>
+    <button id="home-btn" class="action-btn">🏠 Home</button>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').then(reg => {
+          console.log('Service Worker registered', reg);
+        }).catch(err => {
+          console.log('Service Worker registration failed', err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
