@@ -36,10 +36,10 @@ function playSound(type) {
   }
   const oscillator = audioCtx.createOscillator();
   const gainNode = audioCtx.createGain();
-
+  
   oscillator.connect(gainNode);
   gainNode.connect(audioCtx.destination);
-
+  
   if (type === 'correct') {
     oscillator.type = 'sine';
     oscillator.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
@@ -79,7 +79,7 @@ const homeBtn = document.getElementById('home-btn');
 // Initialize
 function init() {
   updateLevelLocks();
-
+  
   levelButtons.forEach(btn => {
     btn.addEventListener('click', (e) => {
       const level = parseInt(e.target.dataset.level);
@@ -91,7 +91,7 @@ function init() {
 
   backBtn.addEventListener('click', showHomeScreen);
   homeBtn.addEventListener('click', showHomeScreen);
-
+  
   nextLevelBtn.addEventListener('click', () => {
     if (currentLevel < 4) {
       startLevel(currentLevel + 1);
@@ -158,7 +158,7 @@ function loadPuzzle() {
     const svg = document.createElementNS(svgNS, "svg");
     svg.setAttribute("class", "svg-cue");
     svg.setAttribute("viewBox", "0 0 310 70");
-
+    
     const path = document.createElementNS(svgNS, "path");
     path.setAttribute("d", "M 310 0 C 340 0, 340 35, 310 35 L 0 35 C -30 35, -30 70, 0 70 L 10 70");
     path.setAttribute("fill", "none");
@@ -166,11 +166,11 @@ function loadPuzzle() {
     path.setAttribute("stroke-width", "4");
     path.setAttribute("stroke-dasharray", "8,6");
     path.setAttribute("stroke-linecap", "round");
-
+    
     const polygon = document.createElementNS(svgNS, "polygon");
     polygon.setAttribute("points", "10,62 22,70 10,78");
     polygon.setAttribute("fill", "#ffb74d");
-
+    
     svg.appendChild(path);
     svg.appendChild(polygon);
     patternContainer.appendChild(svg);
@@ -196,7 +196,7 @@ function checkAnswer(selectedOption, btnElement) {
     blankSpot.textContent = puzzle.answer;
     blankSpot.classList.remove('blank');
     blankSpot.classList.add('correct-anim');
-
+    
     feedbackMessage.textContent = '🌟 Correct! 🌟';
     feedbackMessage.className = 'correct-anim';
     feedbackMessage.style.color = '#4CAF50';
@@ -219,7 +219,7 @@ function checkAnswer(selectedOption, btnElement) {
     feedbackMessage.textContent = 'Oops! Try again 😊';
     feedbackMessage.className = '';
     feedbackMessage.style.color = '#FF6347';
-
+    
     setTimeout(() => {
       btnElement.classList.remove('wrong-anim');
     }, 400);
@@ -232,7 +232,7 @@ function levelComplete() {
     unlockedLevel++;
     localStorage.setItem('unlockedLevel', unlockedLevel);
   }
-
+  
   if (currentLevel >= 4) {
     nextLevelBtn.textContent = "Play Again! 🌟";
     nextLevelBtn.onclick = () => startLevel(1);
