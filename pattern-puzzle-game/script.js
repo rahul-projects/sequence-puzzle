@@ -19,11 +19,42 @@ const levelsData = {
     { sequence: ['🔴', '2', '🔴', '4', '🔴', '?'], answer: '6', options: ['🔴', '5', '6'] },
     { sequence: ['A', 'B', 'C', 'A', 'B', '?'], answer: 'C', options: ['C', 'D', 'A'] },
     { sequence: ['🔺', '🔺', '🟦', '🔺', '🔺', '?'], answer: '🟦', options: ['🔺', '🟦', '🟢'] }
+  ],
+  5: [ // Level 5: Animals
+    { sequence: ['🐶', '🐱', '🐶', '🐱', '?'], answer: '🐶', options: ['🐶', '🐱', '🐭'] },
+    { sequence: ['🐸', '🐸', '🐷', '🐸', '🐸', '?'], answer: '🐷', options: ['🐸', '🐷', '🐵'] },
+    { sequence: ['🦁', '🐯', '🐻', '🦁', '🐯', '?'], answer: '🐻', options: ['🐻', '🦁', '🐼'] }
+  ],
+  6: [ // Level 6: Fruits
+    { sequence: ['🍎', '🍌', '🍎', '🍌', '?'], answer: '🍎', options: ['🍎', '🍌', '🍇'] },
+    { sequence: ['🍉', '🍉', '🍓', '🍉', '🍉', '?'], answer: '🍓', options: ['🍓', '🍉', '🍒'] },
+    { sequence: ['🥝', '🥥', '🍍', '🥝', '🥥', '?'], answer: '🍍', options: ['🍍', '🥥', '🥝'] }
+  ],
+  7: [ // Level 7: Math (+1)
+    { sequence: ['1', '2', '3', '4', '?'], answer: '5', options: ['4', '5', '6'] },
+    { sequence: ['5', '6', '7', '8', '?'], answer: '9', options: ['8', '9', '10'] },
+    { sequence: ['10', '11', '12', '13', '?'], answer: '14', options: ['13', '14', '15'] }
+  ],
+  8: [ // Level 8: Math (+2)
+    { sequence: ['2', '4', '6', '8', '?'], answer: '10', options: ['9', '10', '12'] },
+    { sequence: ['1', '3', '5', '7', '?'], answer: '9', options: ['8', '9', '10'] },
+    { sequence: ['10', '12', '14', '16', '?'], answer: '18', options: ['17', '18', '20'] }
+  ],
+  9: [ // Level 9: Vehicles
+    { sequence: ['🚗', '🚕', '🚗', '🚕', '?'], answer: '🚗', options: ['🚗', '🚕', '🚓'] },
+    { sequence: ['🚀', '🚀', '🛸', '🚀', '🚀', '?'], answer: '🛸', options: ['🛸', '🚀', '🚁'] },
+    { sequence: ['🚲', '🛵', '🏍️', '🚲', '🛵', '?'], answer: '🏍️', options: ['🏍️', '🚲', '🛵'] }
+  ],
+  10: [ // Level 10: Master (Mixed logic, slightly longer)
+    { sequence: ['🔴', '1', '🔵', '2', '🔴', '?'], answer: '1', options: ['1', '2', '3'] },
+    { sequence: ['⭐', '⭐', '🌙', '🌙', '⭐', '?'], answer: '⭐', options: ['🌙', '⭐', '☀️'] },
+    { sequence: ['A', '1', 'B', '2', 'C', '?'], answer: '3', options: ['3', '4', 'D'] }
   ]
 };
 
 // State
 let currentLevel = 1;
+const MAX_LEVELS = 10;
 let currentPuzzleIndex = 0;
 let unlockedLevel = parseInt(localStorage.getItem('unlockedLevel')) || 1;
 
@@ -93,7 +124,7 @@ function init() {
   homeBtn.addEventListener('click', showHomeScreen);
   
   nextLevelBtn.addEventListener('click', () => {
-    if (currentLevel < 4) {
+    if (currentLevel < MAX_LEVELS) {
       startLevel(currentLevel + 1);
     } else {
       showHomeScreen();
@@ -228,12 +259,12 @@ function checkAnswer(selectedOption, btnElement) {
 
 function levelComplete() {
   playSound('complete');
-  if (currentLevel === unlockedLevel && currentLevel < 4) {
+  if (currentLevel === unlockedLevel && currentLevel < MAX_LEVELS) {
     unlockedLevel++;
     localStorage.setItem('unlockedLevel', unlockedLevel);
   }
   
-  if (currentLevel >= 4) {
+  if (currentLevel >= MAX_LEVELS) {
     nextLevelBtn.textContent = "Play Again! 🌟";
     nextLevelBtn.onclick = () => startLevel(1);
   } else {

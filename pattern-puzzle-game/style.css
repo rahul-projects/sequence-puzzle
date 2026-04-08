@@ -176,6 +176,8 @@ h2 {
   justify-content: center;
   align-items: center;
   transition: transform 0.1s;
+  /* Add text shadow to ensure emojis with yellow colors (stars, crescents) are visible on the yellow button */
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
 }
 
 .option-btn:active {
