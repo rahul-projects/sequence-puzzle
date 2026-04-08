@@ -1,0 +1,21 @@
+{
+  "name": "Pattern Puzzle",
+  "short_name": "Pattern Game",
+  "description": "A fun pattern recognition puzzle game for kids!",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#87CEEB",
+  "theme_color": "#FFD700",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
